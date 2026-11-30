@@ -1,0 +1,55 @@
+v4.2 全字段产品授权编辑
+
+新增：
+1. 产品表格完整显示 ProductLicenseDto 的 10 个配置字段：
+   productCode、clientNum、userLimitNum、startDate、endDate、
+   productVersion、totalAmount、amountPreGroup、recordPreGroup、
+   productDetailLicenses。
+2. 双击产品可编辑上述全部字段；productDetailLicenses 以 JSON 数组
+   完整编辑，未知扩展字段仍保留原值。
+3. 界面按业务模块标明 clientNum 的真实用途：
+   - SYSTEM_IMS_MES：产线数
+   - SYSTEM_IMS_MES_SMT：SMT 产线数
+   - SYSTEM_IMS_WMS：仓库数
+   - SYSTEM_IMS_SSOP：客户端数
+   - SYSTEM_IMS_IOT：设备/客户端数
+4. 新增公共 data 与 device 完整 JSON 编辑入口。
+5. 加载、生成确认、生成结果和独立解析验证均显示关键授权数。
+6. manifest.json 新增 keyLicenseQuantities 和全字段反向解密核对标记。
+
+正式环境样例的已验证基线：MES=52、MES-SMT=9、WMS 仓库=93、
+SSOP=310、IOT=1000。这些值从原 licence 解密后原样加载，只在用户主动
+修改 clientNum 时变化。
+
+加密、解密、签名、双证书及 Java 验证逻辑与 v4.1 完全一致。
+
+v4.1 全局日期与人数同步
+
+新增：
+1. 在顶部“结束”或“用户总数”输入框按回车，会同时同步全部产品的 endDate 和
+   userLimitNum。
+2. 新增“同步日期/人数”按钮，与回车执行完全相同的原子更新。
+3. 同步前校验整体日期、每个产品开始时间和用户数；校验失败时不修改任何产品。
+4. 产品的 clientNum、版本、设备及其他高级字段保持原值。
+5. 补充 ims-mes 与 ims-cust 独立部署说明，防止把 MES 的完整 ims.properties
+   覆盖到 CUST。
+
+加密、解密、签名、双证书及 Java 验证逻辑与 v4.0 完全一致。
+
+v4.0 双证书安全模式
+
+关键修复：
+1. 不再生成或覆盖服务器原 pangus.cer。
+2. 新 License 证书固定命名为 pangus-license-v2.cer。
+3. 自动读取真实 ims.properties 的 licensor.name。
+4. 自动生成只修改 licensor.file.name 的 config/ims.properties。
+5. 生成前用 Java 验证原 pangus.cer 的三个 PGFA/MyBatis 启动保护值。
+6. 生成后用 Java 8 JCA/JCE 解密并验证 IMS、PGPG 全部字段和签名。
+7. 新增独立的“双证书License解析验证.py”。
+
+服务器部署原则：
+- 原 WEB-INF/classes/pangus.cer 永久保留，禁止替换。
+- 新增 WEB-INF/classes/pangus-license-v2.cer。
+- 替换 WEB-INF/classes/ims.license 和 pgpg.license。
+- 替换 tomcat/war/configprod/ims.properties。
+- saas.properties 不修改。

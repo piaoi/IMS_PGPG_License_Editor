@@ -1,0 +1,44 @@
+正式环境三件套核对结果（2026-07-23）
+
+源文件 SHA-256：
+- pangus(5).cer: afc7ad3cc73ace42521e3a126ea532831cf6b83d12d63821ea2a823afa080ce8
+- ims(5).license: 7068ce9465cfd1347c1d1927e5298f72b4030231b84b38e387ead53c67e6e1de
+- pgpg(4).license: 5e2bd7d19e3f7d36ae731229e015821ae81d7027c0a22bdc6cc7fb184c1e92f2
+- ims(2).properties: bbf4402b09c70b79eb4fb3f5bf5d9a4d4b11b22b73f4019da53d213a80d2b3a2
+
+实际配置：
+- licensor.name=www.pangus-ims.com
+- licensor.file.name=pangus.cer
+- host.system.id=SYSTEM_IMS_CUST
+- 用户总数: 496
+- 开始时间: 2026-05-28 00:00:00
+- 结束时间: 2099-12-31 15:30:00
+- 产品数: 26
+
+关键 ProductLicenseDto.clientNum：
+- SYSTEM_IMS_MES: 52（产线数）
+- SYSTEM_IMS_MES_SMT: 9（SMT 产线数）
+- SYSTEM_IMS_WMS: 93（仓库数）
+- SYSTEM_IMS_SSOP: 310（客户端数）
+- SYSTEM_IMS_IOT: 1000（设备/客户端数）
+
+SYSTEM_IMS_WMS 完整原值：
+- productCode: SYSTEM_IMS_WMS
+- clientNum: 93
+- userLimitNum: 496
+- startDate: 2026-05-28 00:00:00
+- endDate: 2099-12-31 15:30:00
+- productVersion: 3
+- totalAmount: -1
+- amountPreGroup: 0
+- recordPreGroup: 1000
+- productDetailLicenses: []
+
+v4.2 验收：
+1. 正式 IMS/PGPG 双证书解密、配置一致性、clientSign 和 licensorSign 通过。
+2. 用正式配置原样重签后，两份新 License 的 10 个产品字段及 device
+   对象均与源文件逐项相等，WMS 仓库数保持 93。
+3. 单独把 WMS clientNum 由 93 改为 120，并修改其他数值字段后，Java 生成、
+   IMS/PGPG 双解密、双验签和独立解析验证全部通过；其他产品未变。
+
+注：正式环境的 cer、license 和 properties 源文件未包含在工具包中。
