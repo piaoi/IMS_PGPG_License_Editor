@@ -1,0 +1,39 @@
+v4.1 全局日期与人数同步
+
+新增：
+1. 在顶部“结束”或“用户总数”输入框按回车，会同时同步全部产品的 endDate 和
+   userLimitNum。
+2. 新增“同步日期/人数”按钮，与回车执行完全相同的原子更新。
+3. 同步前校验整体日期、每个产品开始时间和用户数；校验失败时不修改任何产品。
+4. 产品的 clientNum、版本、设备及其他高级字段保持原值。
+5. 补充 ims-mes 与 ims-cust 独立部署说明，防止把 MES 的完整 ims.properties
+   覆盖到 CUST。
+
+加密、解密、签名、双证书及 Java 验证逻辑与 v4.0 完全一致。
+
+v4.0 双证书安全模式
+
+关键修复：
+1. 不再生成或覆盖服务器原 pangus.cer。
+2. 新 License 证书固定命名为 pangus-license-v2.cer。
+3. 自动读取真实 ims.properties 的 licensor.name。
+4. 自动生成只修改 licensor.file.name 的 config/ims.properties。
+5. 生成前用 Java 验证原 pangus.cer 的三个 PGFA/MyBatis 启动保护值。
+6. 生成后用 Java 8 JCA/JCE 解密并验证 IMS、PGPG 全部字段和签名。
+7. 新增独立的“双证书License解析验证.py”。
+
+服务器部署原则：
+- 原 WEB-INF/classes/pangus.cer 永久保留，禁止替换。
+- 新增 WEB-INF/classes/pangus-license-v2.cer。
+- 替换 WEB-INF/classes/ims.license 和 pgpg.license。
+- 替换 tomcat/war/configprod/ims.properties。
+- saas.properties 不修改。
+
+
+
+DEPLOY_FILES.txt
+
+新增
+更改tomcat/war/configprod/ims.properties文件
+            "原数据行：licensor.file.name=pangus.cer\n"
+            "修改为：licensor.file.name=pangus-license-v2.cer\n\n"
